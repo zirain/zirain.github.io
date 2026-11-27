@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-9乘除练习 · 二年级</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f9e7b3 0%, #f5d8a7 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 12px;
+    }
+    .game-container {
+      width: 750px;
+      max-width: 100%;
+      background: #fffef7;
+      border-radius: 60px 60px 40px 40px;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2), inset 0 2px 8px rgba(255, 255, 200, 0.8);
+      padding: 30px 25px 35px;
+      border: 4px solid #ebc47b;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.3rem;
+      margin: 0 0 10px;
+      color: #a5581c;
+      text-shadow: 3px 3px 0 #ffd78c;
+      letter-spacing: 2px;
+    }
+    .type-selector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0 20px;
+      flex-wrap: wrap;
+    }
+    .type-selector label {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #6b3e0f;
+      background: #faeac8;
+      padding: 8px 18px;
+      border-radius: 50px;
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8), 0 3px 0 #c29a5e;
+    }
+    select {
+      font-size: 1.3rem;
+      padding: 10px 28px 10px 18px;
+      border-radius: 40px;
+      border: 3px solid #dba959;
+      background: #fff6e3;
+      font-weight: bold;
+      color: #422b0e;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a5581c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 22px;
+      min-width: 180px;
+    }
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e9dacb;
+      padding: 12px 20px;
+      border-radius: 50px;
+      margin: 5px 0 18px;
+      font-weight: bold;
+      color: #3d2b13;
+      font-size: 1.2rem;
+      box-shadow: inset 0 2px 6px #b8a58b;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .timer {
+      background: #3f2e1a;
+      color: #ffecb3;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-family: monospace;
+      letter-spacing: 2px;
+      font-size: 1.5rem;
+    }
+    /* 第四类提示文字 */
+    .infer-tip {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #b3568b;
+      font-weight: bold;
+      margin-bottom: 8px;
+      background: #fdf2f8;
+      padding: 6px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      border: 2px dashed #e6a6c4;
+    }
+    .tip-container {
+      text-align: center;
+      margin-top: -10px;
+      margin-bottom: 5px;
+    }
+    .question-area {
+      background: #fdf1dd;
+      border-radius: 50px;
+      padding: 25px 20px 15px;
+      margin: 10px 0 15px;
+      border: 4px dashed #dba959;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .question-text {
+      font-size: 3rem;
+      text-align: center;
+      font-weight: 800;
+      color: #2f1d09;
+      margin: 5px 0 10px;
+      line-height: 1.2;
+    }
+    .answer-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 10px 0 5px;
+    }
+    .answer-input {
+      font-size: 2rem;
+      width: 120px;
+      text-align: center;
+      padding: 10px 5px;
+      border-radius: 30px;
+      border: 4px solid #f3b34c;
+      background: white;
+      font-weight: bold;
+      color: #1f2e0e;
+      outline: none;
+      box-shadow: 0 5px 0 #b47d3a;
+    }
+    .answer-input:focus {
+      border-color: #a5581c;
+      background: #fff9e6;
+    }
+    .btn {
+      font-size: 1.4rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 26px;
+      cursor: pointer;
+      transition: 0.1s ease;
+      box-shadow: 0 6px 0 #7a562b;
+      background: #f8d37c;
+      color: #402a0b;
+      border: 2px solid #b98236;
+      letter-spacing: 1px;
+    }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7a562b;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #7a562b;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #7fc97f;
+      border-color: #4f8a4f;
+      box-shadow: 0 6px 0 #2e5e2e;
+      color: #1b3b1b;
+    }
+    .btn-warning {
+      background: #f3a26b;
+      border-color: #b16229;
+      box-shadow: 0 6px 0 #7d421c;
+      color: #311a06;
+    }
+    .feedback {
+      font-size: 1.3rem;
+      text-align: center;
+      min-height: 45px;
+      margin: 8px 0 0;
+      font-weight: bold;
+      color: #2f621f;
+    }
+    .feedback.error {
+      color: #b12e2e;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 18px 0 5px;
+    }
+    .result-screen {
+      background: #fbf4e6;
+      border-radius: 50px;
+      padding: 25px 20px;
+      border: 5px solid #d6a558;
+    }
+    .result-header {
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 10px;
+      color: #74501e;
+    }
+    .result-detail {
+      font-size: 1.3rem;
+      background: #e6d6bd;
+      padding: 12px 18px;
+      border-radius: 40px;
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .type-badge {
+      padding: 8px 24px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.7), 0 3px 0 #b29b7a;
+    }
+    /* 四种底色区分 */
+    .badge-multiply { background: #ffe2a4; color: #664d1c; border: 2px solid #c29b4b; }
+    .badge-divide { background: #b8e0b8; color: #1c4e1c; border: 2px solid #4d8f4d; }
+    .badge-mixed { background: #b3d9ff; color: #003b6b; border: 2px solid #3f7fb3; }
+    .badge-infer { background: #f9c6e2; color: #5e1e47; border: 2px solid #b3568b; }
+    
+    .wrong-list {
+      background: #fbe6e6;
+      border-radius: 30px;
+      padding: 10px 15px;
+      margin: 10px 0;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 1.1rem;
+      border: 2px dashed #d97e7e;
+    }
+    .wrong-item {
+      padding: 5px 8px;
+      border-bottom: 1px solid #e6bcbc;
+    }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+<div class="game-container" id="gameContainer">
+  <h1>1-9乘除练习</h1>
+
+  <!-- 首页选择区 -->
+  <div id="homeScreen">
+    <div class="type-selector">
+      <label for="typeSelect">选择类型：</label>
+      <select id="typeSelect">
+        <option value="multiply">表内乘法</option>
+        <option value="divide">表内除法</option>
+        <option value="mixed">乘除混合</option>
+        <option value="infer">看积推算</option>
+      </select>
+    </div>
+    <div style="text-align: center; margin: 25px 0 10px;">
+      <button class="btn btn-primary" id="startBtn" style="font-size:1.8rem; padding:16px 60px;">开始挑战</button>
+    </div>
+    <p style="text-align: center; color: #7e5c30; font-weight: bold; margin-top: 20px;">每组10题 · 与6,7,8,9相关占7题 · 易错口诀优先</p>
+  </div>
+
+  <!-- 答题界面 -->
+  <div id="quizScreen" class="hide">
+    <div class="stats-bar">
+      <span>第 <span id="currentQIndex">1</span>/10 题</span>
+      <span class="timer" id="timerDisplay">00:00</span>
+      <span>✅ <span id="correctCount">0</span> 题</span>
+    </div>
+    <div class="tip-container" id="inferTip" style="display: none;">
+      <span class="infer-tip">⚠️ 填写的乘数或除数、商必须在1-9的乘法口诀范围内</span>
+    </div>
+    <div class="question-area">
+      <div class="question-text" id="questionText">7 × 8 = ?</div>
+      <div class="answer-area" id="answerArea">
+        <input type="text" id="answerInput1" class="answer-input" placeholder="?" inputmode="numeric" autocomplete="off">
+        <span id="additionalInputs"></span>
+      </div>
+      <div class="feedback" id="feedbackMsg"></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="submitBtn">提交答案</button>
+    </div>
+  </div>
+
+  <!-- 错题重做界面 -->
+  <div id="retryScreen" class="hide">
+    <div class="stats-bar">
+      <span>📝 错题重做 (<span id="retryCurrentIndex">1</span>/<span id="retryTotalCount">0</span>)</span>
+    </div>
+    <div class="tip-container" id="retryInferTip" style="display: none;">
+      <span class="infer-tip">⚠️ 填写的乘数或除数、商必须在1-9的乘法口诀范围内</span>
+    </div>
+    <div class="question-area">
+      <div class="question-text" id="retryQuestionText">7 × 8 = ?</div>
+      <div class="answer-area" id="retryAnswerArea">
+        <input type="text" id="retryInput1" class="answer-input" placeholder="?" inputmode="numeric" autocomplete="off">
+        <span id="retryAdditionalInputs"></span>
+      </div>
+      <div class="feedback" id="retryFeedbackMsg"></div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-primary" id="retrySubmitBtn">提交</button>
+    </div>
+  </div>
+
+  <!-- 结果界面 -->
+  <div id="resultScreen" class="hide result-screen">
+    <div class="result-header">📋 答题报告</div>
+    <div class="result-detail">
+      <span>📅 <span id="resultDate"></span></span>
+      <span>⏱️ 用时：<span id="resultTime">00:00</span></span>
+    </div>
+    <div style="display: flex; justify-content: center; margin: 10px 0;">
+      <span id="resultTypeBadge" class="type-badge badge-multiply">表内乘法</span>
+    </div>
+    <div style="text-align: center; font-size: 2rem; font-weight: bold; margin: 10px 0;">
+      <span id="resultScore">0</span> / 10
+    </div>
+    <div id="wrongListContainer" class="wrong-list">
+      <div style="font-weight: bold; margin-bottom: 5px;">📝 本轮错题：</div>
+      <div id="wrongList"></div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-warning" id="retryMistakesBtn">去重做错题</button>
+      <button class="btn btn-primary" id="playAgainBtn">再来一组</button>
+      <button class="btn" id="backHomeBtn">返回首页</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- 核心数据 ----------
+    const ALL_MULTS = []; 
+    for (let i = 1; i <= 9; i++) {
+      for (let j = 1; j <= 9; j++) {
+        ALL_MULTS.push({ a: i, b: j, product: i * j });
+      }
+    }
+    
+    const uniqueDivs = [];
+    const divSet = new Set();
+    for (let i = 1; i <= 9; i++) {
+      for (let j = 1; j <= 9; j++) {
+        const key = `${i*j}-${i}-${j}`;
+        if (!divSet.has(key)) {
+          divSet.add(key);
+          uniqueDivs.push({ dividend: i * j, divisor: i, quotient: j });
+        }
+      }
+    }
+
+    // 包含1的乘法 (1 × n 或 n × 1)
+    const ONE_MULTS = ALL_MULTS.filter(m => m.a === 1 || m.b === 1);
+
+    // 易错口诀集合（用字符串key "a,b" 存储，不考虑顺序，因为乘法可交换）
+    const CONFUSING_SET = new Set([
+      "3,9", "6,9", "8,9", "6,8", "6,7", "4,7", "7,9", "4,6", "8,4" // 修正: 四八三十二
+    ]);
+    
+    // 重新整理易错口诀的集合 (基于题目要求的特定口诀)
+    const TARGET_CONFUSING = new Set([
+      "3,9", "9,3", // 三九二十七
+      "6,9", "9,6", // 六九五十四
+      "8,9", "9,8", // 八九七十二
+      "6,8", "8,6", // 六八四十八
+      "6,7", "7,6", // 六七四十二
+      "4,7", "7,4", // 四七二十八
+      "7,9", "9,7", // 七九六十三
+      "4,6", "6,4", // 四六二十四
+      "4,8", "8,4"  // 四八三十二 (用户笔误"四百三十二"，按四八处理)
+    ]);
+
+    function isConfusing(m) {
+      return TARGET_CONFUSING.has(`${m.a},${m.b}`);
+    }
+
+    // 更新分类，排除包含1的易错（实际上易错口诀不包含1）
+    const HARD_MULTS = ALL_MULTS.filter(m => (m.a >= 6 || m.b >= 6) && m.a !== 1 && m.b !== 1);
+    
+    // 其他难一点的乘法(不含1，且不是目标易错)
+    const OTHER_HARD_MULTS = HARD_MULTS.filter(m => !isConfusing(m));
+
+    // 简单乘法(不包含1，且两个乘数都小于6，主要用于凑数)
+    const EASY_MULTS = ALL_MULTS.filter(m => m.a < 6 && m.b < 6 && m.a !== 1 && m.b !== 1);
+
+    // 过滤除法中的1
+    const DIV_NO_ONE = uniqueDivs.filter(d => d.divisor !== 1 && d.quotient !== 1);
+    const HARD_DIVS = DIV_NO_ONE.filter(d => d.divisor >= 6 || d.quotient >= 6);
+    const EASY_DIVS = DIV_NO_ONE.filter(d => d.divisor < 6 && d.quotient < 6);
+
+    function isDivConfusing(d) {
+      return TARGET_CONFUSING.has(`${d.divisor},${d.quotient}`) || TARGET_CONFUSING.has(`${d.quotient},${d.divisor}`);
+    }
+
+    // ---------- 状态 ----------
+    let currentType = 'multiply'; 
+    let currentQuestions = [];    
+    let currentIndex = 0;
+    let correctCount = 0;
+    let timerInterval = null;
+    let startTime = null;
+    let elapsedSeconds = 0;
+    let wrongQuestions = []; 
+    
+    let retryQuestions = [];
+    let retryIndex = 0;
+
+    // DOM 元素
+    const homeScreen = document.getElementById('homeScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const retryScreen = document.getElementById('retryScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    
+    const typeSelect = document.getElementById('typeSelect');
+    const startBtn = document.getElementById('startBtn');
+    
+    const currentQIndexSpan = document.getElementById('currentQIndex');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const correctCountSpan = document.getElementById('correctCount');
+    const questionText = document.getElementById('questionText');
+    const answerInput1 = document.getElementById('answerInput1');
+    const additionalInputs = document.getElementById('additionalInputs');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const submitBtn = document.getElementById('submitBtn');
+    const inferTip = document.getElementById('inferTip');
+
+    const retryCurrentIndex = document.getElementById('retryCurrentIndex');
+    const retryTotalCount = document.getElementById('retryTotalCount');
+    const retryQuestionText = document.getElementById('retryQuestionText');
+    const retryInput1 = document.getElementById('retryInput1');
+    const retryAdditionalInputs = document.getElementById('retryAdditionalInputs');
+    const retryFeedbackMsg = document.getElementById('retryFeedbackMsg');
+    const retrySubmitBtn = document.getElementById('retrySubmitBtn');
+    const retryInferTip = document.getElementById('retryInferTip');
+
+    const resultDate = document.getElementById('resultDate');
+    const resultTime = document.getElementById('resultTime');
+    const resultTypeBadge = document.getElementById('resultTypeBadge');
+    const resultScore = document.getElementById('resultScore');
+    const wrongListDiv = document.getElementById('wrongList');
+    const retryMistakesBtn = document.getElementById('retryMistakesBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const backHomeBtn = document.getElementById('backHomeBtn');
+
+    // ---------- 工具函数 ----------
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      startTime = Date.now() - elapsedSeconds * 1000;
+      stopTimer();
+      timerInterval = setInterval(() => {
+        const now = Date.now();
+        elapsedSeconds = Math.floor((now - startTime) / 1000);
+        timerDisplay.textContent = formatTime(elapsedSeconds);
+      }, 200);
+    }
+
+    function getRandomSubarray(arr, n) {
+      if (n <= 0) return [];
+      const shuffled = [...arr];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled.slice(0, n);
+    }
+
+    // 核心：生成高质量且满足规则的题目
+    function generateQuestions(type) {
+      let pool = [];
+      
+      // 辅助：获取n道乘法 (规则: 含1不超过1，至少有1道易错)
+      function getMults(count) {
+        let result = [];
+        // 先确保有1道易错
+        const confusingList = ALL_MULTS.filter(isConfusing);
+        const firstConfusing = getRandomSubarray(confusingList, 1);
+        result.push(...firstConfusing);
+        
+        // 剩余 count-1 题，从其他来源取
+        let remaining = count - 1;
+        
+        // 决定是否放入1道含1的题 (最多1题，随机50%概率放)
+        let addOne = false;
+        if (remaining > 0 && Math.random() < 0.5) {
+          addOne = true;
+          remaining--;
+        }
+        
+        // 从其他难(非1非易错)和简单(非1)中凑
+        let others = [...OTHER_HARD_MULTS, ...EASY_MULTS];
+        // 打乱
+        others = getRandomSubarray(others, remaining);
+        result.push(...others);
+        
+        if (addOne) {
+          result.push(getRandomSubarray(ONE_MULTS, 1)[0]);
+        }
+        
+        // 随机打乱
+        result = getRandomSubarray(result, count);
+        return result;
+      }
+
+      // 辅助：获取n道除法 (规则: 含1不超过1，至少有1道易错)
+      function getDivs(count) {
+        let result = [];
+        // 1道易错
+        const confusingDivs = DIV_NO_ONE.filter(isDivConfusing);
+        const firstConfusing = getRandomSubarray(confusingDivs, 1);
+        result.push(...firstConfusing);
+        
+        let remaining = count - 1;
+        
+        let addOne = false;
+        if (remaining > 0 && Math.random() < 0.5) {
+          addOne = true;
+          remaining--;
+        }
+        
+        let others = [...HARD_DIVS.filter(d => !isDivConfusing(d)), ...EASY_DIVS.filter(d => !isDivConfusing(d))];
+        others = getRandomSubarray(others, remaining);
+        result.push(...others);
+        
+        if (addOne) {
+          const oneDivs = uniqueDivs.filter(d => d.divisor === 1 || d.quotient === 1);
+          result.push(getRandomSubarray(oneDivs, 1)[0]);
+        }
+        
+        result = getRandomSubarray(result, count);
+        return result;
+      }
+
+      // 根据不同题型生成最终结构
+      if (type === 'multiply') {
+        const mults = getMults(10);
+        pool = mults.map(m => ({
+          type: 'multiply',
+          displayText: `${m.a} × ${m.b} = ?`,
+          correctAnswers: [m.product.toString()],
+          inputCount: 1
+        }));
+      } else if (type === 'divide') {
+        const divs = getDivs(10);
+        pool = divs.map(d => ({
+          type: 'divide',
+          displayText: `${d.dividend} ÷ ${d.divisor} = ?`,
+          correctAnswers: [d.quotient.toString()],
+          inputCount: 1
+        }));
+      } else if (type === 'mixed') {
+        const mults = getMults(5);
+        const divs = getDivs(5);
+        
+        const multItems = mults.map(m => ({
+          type: 'multiply',
+          displayText: `${m.a} × ${m.b} = ?`,
+          correctAnswers: [m.product.toString()],
+          inputCount: 1
+        }));
+        
+        const divItems = divs.map(d => ({
+          type: 'divide',
+          displayText: `${d.dividend} ÷ ${d.divisor} = ?`,
+          correctAnswers: [d.quotient.toString()],
+          inputCount: 1
+        }));
+        
+        pool = [...multItems, ...divItems];
+        // 打乱混合
+        pool = getRandomSubarray(pool, 10);
+      } else if (type === 'infer') {
+        const mults = getMults(5);
+        const divs = getDivs(5);
+        
+        const multItems = mults.map(m => ({
+          type: 'infer-multiply',
+          displayText: `? × ? = ${m.product}`,
+          inputCount: 2,
+          meta: { product: m.product }
+        }));
+        
+        const divItems = divs.map(d => ({
+          type: 'infer-divide',
+          displayText: `${d.dividend} ÷ ? = ?`,
+          inputCount: 2,
+          meta: { dividend: d.dividend }
+        }));
+        
+        pool = [...multItems, ...divItems];
+        pool = getRandomSubarray(pool, 10);
+      }
+      
+      return pool;
+    }
+
+    // ---------- 判断答案逻辑 (限制在1-9内) ----------
+    function checkAnswer(q, userAns) {
+      if (q.type === 'multiply' || q.type === 'divide') {
+        return userAns[0] === q.correctAnswers[0];
+      } 
+      
+      // 对于 infer 类型，两个输入框都必须是 1-9 的数字
+      const num1 = parseInt(userAns[0], 10);
+      const num2 = parseInt(userAns[1], 10);
+      
+      if (isNaN(num1) || isNaN(num2) || num1 < 1 || num1 > 9 || num2 < 1 || num2 > 9) {
+        return false;
+      }
+
+      if (q.type === 'infer-multiply') {
+        return num1 * num2 === q.meta.product;
+      }
+
+      if (q.type === 'infer-divide') {
+        return q.meta.dividend === num1 * num2;
+      }
+      return false;
+    }
+
+    // ---------- 答题界面渲染 ----------
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      questionText.textContent = q.displayText;
+      additionalInputs.innerHTML = '';
+      answerInput1.value = '';
+      answerInput1.disabled = false;
+      
+      if (q.inputCount === 1) {
+        answerInput1.style.display = 'inline-block';
+      } else {
+        answerInput1.style.display = 'inline-block';
+        const input2 = document.createElement('input');
+        input2.type = 'text';
+        input2.id = 'answerInput2';
+        input2.className = 'answer-input';
+        input2.placeholder = '?';
+        input2.inputMode = 'numeric';
+        additionalInputs.appendChild(input2);
+      }
+
+      if (currentType === 'infer') {
+        inferTip.style.display = 'block';
+      } else {
+        inferTip.style.display = 'none';
+      }
+
+      currentQIndexSpan.textContent = currentIndex + 1;
+      correctCountSpan.textContent = correctCount;
+      feedbackMsg.textContent = '';
+      submitBtn.disabled = false;
+      answerInput1.focus();
+    }
+
+    function handleSubmit() {
+      const q = currentQuestions[currentIndex];
+      const ans1 = answerInput1.value.trim();
+      let userAns = [ans1];
+      if (q.inputCount === 2) {
+        const input2 = document.getElementById('answerInput2');
+        userAns.push(input2 ? input2.value.trim() : '');
+      }
+      
+      if (userAns.some(a => a === '')) {
+        feedbackMsg.textContent = '⚠️ 请填完答案再提交哦~';
+        feedbackMsg.classList.add('error');
+        return;
+      }
+
+      const isCorrect = checkAnswer(q, userAns);
+
+      submitBtn.disabled = true;
+      answerInput1.disabled = true;
+      if (q.inputCount === 2) document.getElementById('answerInput2').disabled = true;
+
+      if (isCorrect) {
+        correctCount++;
+        correctCountSpan.textContent = correctCount;
+        feedbackMsg.textContent = '✅ 回答正确！';
+        feedbackMsg.classList.remove('error');
+      } else {
+        feedbackMsg.textContent = '❌ 回答错误，已加入错题本。';
+        feedbackMsg.classList.add('error');
+        wrongQuestions.push({
+          question: q,
+          userAnswers: [...userAns]
+        });
+      }
+
+      setTimeout(() => {
+        if (currentIndex < currentQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    // ---------- 错题重做逻辑 ----------
+    function startRetryMode() {
+      if (wrongQuestions.length === 0) return;
+      retryQuestions = [...wrongQuestions]; 
+      retryIndex = 0;
+      
+      resultScreen.classList.add('hide');
+      homeScreen.classList.add('hide');
+      quizScreen.classList.add('hide');
+      retryScreen.classList.remove('hide');
+      
+      renderRetryQuestion();
+    }
+
+    function renderRetryQuestion() {
+      const item = retryQuestions[retryIndex];
+      const q = item.question;
+      
+      retryCurrentIndex.textContent = retryIndex + 1;
+      retryTotalCount.textContent = retryQuestions.length;
+      
+      retryQuestionText.textContent = q.displayText;
+      retryAdditionalInputs.innerHTML = '';
+      retryInput1.value = '';
+      retryInput1.disabled = false;
+      retryFeedbackMsg.textContent = '';
+      retrySubmitBtn.disabled = false;
+      
+      if (q.inputCount === 1) {
+        retryInput1.style.display = 'inline-block';
+      } else {
+        retryInput1.style.display = 'inline-block';
+        const input2 = document.createElement('input');
+        input2.type = 'text';
+        input2.id = 'retryInput2';
+        input2.className = 'answer-input';
+        input2.placeholder = '?';
+        input2.inputMode = 'numeric';
+        retryAdditionalInputs.appendChild(input2);
+      }
+
+      if (currentType === 'infer') {
+        retryInferTip.style.display = 'block';
+      } else {
+        retryInferTip.style.display = 'none';
+      }
+
+      retryInput1.focus();
+    }
+
+    function handleRetrySubmit() {
+      const item = retryQuestions[retryIndex];
+      const q = item.question;
+      const ans1 = retryInput1.value.trim();
+      let userAns = [ans1];
+      if (q.inputCount === 2) {
+        const input2 = document.getElementById('retryInput2');
+        userAns.push(input2 ? input2.value.trim() : '');
+      }
+      
+      if (userAns.some(a => a === '')) {
+        retryFeedbackMsg.textContent = '⚠️ 请填完答案~';
+        retryFeedbackMsg.classList.add('error');
+        return;
+      }
+
+      const isCorrect = checkAnswer(q, userAns);
+
+      if (isCorrect) {
+        retryFeedbackMsg.textContent = '✅ 订正正确！好样的！';
+        retryFeedbackMsg.classList.remove('error');
+        retrySubmitBtn.disabled = true;
+        retryInput1.disabled = true;
+        if (q.inputCount === 2) document.getElementById('retryInput2').disabled = true;
+        
+        wrongQuestions = wrongQuestions.filter(w => w !== item);
+        
+        setTimeout(() => {
+          if (retryIndex < retryQuestions.length - 1) {
+            retryIndex++;
+            renderRetryQuestion();
+          } else {
+            retryScreen.classList.add('hide');
+            if (wrongQuestions.length === 0) {
+              resultScore.textContent = '10'; 
+              wrongListDiv.innerHTML = '<div style="color:#2f621f; padding:8px;">✨ 太棒了！错题已全部订正完毕！</div>';
+              retryMistakesBtn.classList.add('hide');
+              resultScreen.classList.remove('hide');
+            } else {
+              startRetryMode();
+            }
+          }
+        }, 800);
+      } else {
+        retryFeedbackMsg.textContent = '❌ 再想想，注意口诀范围(1-9)。';
+        retryFeedbackMsg.classList.add('error');
+      }
+    }
+
+    // ---------- 结果界面 ----------
+    function finishQuiz() {
+      stopTimer();
+      showResult();
+    }
+
+    function showResult() {
+      quizScreen.classList.add('hide');
+      retryScreen.classList.add('hide');
+      resultScreen.classList.remove('hide');
+      
+      const now = new Date();
+      resultDate.textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+      resultTime.textContent = formatTime(elapsedSeconds);
+      resultScore.textContent = correctCount;
+
+      const typeNames = {
+        multiply: '表内乘法',
+        divide: '表内除法',
+        mixed: '乘除混合',
+        infer: '看积推算'
+      };
+      resultTypeBadge.textContent = typeNames[currentType] || '表内乘法';
+      
+      resultTypeBadge.className = 'type-badge ' + 
+        (currentType === 'multiply' ? 'badge-multiply' : 
+         currentType === 'divide' ? 'badge-divide' : 
+         currentType === 'mixed' ? 'badge-mixed' : 'badge-infer');
+
+      wrongListDiv.innerHTML = '';
+      if (wrongQuestions.length === 0) {
+        wrongListDiv.innerHTML = '<div style="color:#2f621f; padding:8px;">✨ 全对！太厉害了！</div>';
+        retryMistakesBtn.classList.add('hide');
+      } else {
+        retryMistakesBtn.classList.remove('hide');
+        wrongQuestions.forEach((w, idx) => {
+          const div = document.createElement('div');
+          div.className = 'wrong-item';
+          let ansStr = w.userAnswers.filter(a => a).join(' , ') || '未作答';
+          div.textContent = `${idx+1}. ${w.question.displayText}  你的答案: ${ansStr}`;
+          wrongListDiv.appendChild(div);
+        });
+      }
+    }
+
+    function startNewGame(type) {
+      stopTimer();
+      elapsedSeconds = 0;
+      timerDisplay.textContent = '00:00';
+      currentIndex = 0;
+      correctCount = 0;
+      correctCountSpan.textContent = '0';
+      wrongQuestions = [];
+      
+      currentQuestions = generateQuestions(type);
+      
+      homeScreen.classList.add('hide');
+      resultScreen.classList.add('hide');
+      retryScreen.classList.add('hide');
+      quizScreen.classList.remove('hide');
+      
+      renderQuestion();
+      startTimer();
+    }
+
+    function goHome() {
+      stopTimer();
+      homeScreen.classList.remove('hide');
+      quizScreen.classList.add('hide');
+      retryScreen.classList.add('hide');
+      resultScreen.classList.add('hide');
+      correctCount = 0;
+      currentIndex = 0;
+      wrongQuestions = [];
+    }
+
+    // ---------- 事件绑定 ----------
+    startBtn.addEventListener('click', () => {
+      currentType = typeSelect.value;
+      startNewGame(currentType);
+    });
+
+    submitBtn.addEventListener('click', handleSubmit);
+    retrySubmitBtn.addEventListener('click', handleRetrySubmit);
+    
+    retryMistakesBtn.addEventListener('click', () => {
+      if (wrongQuestions.length > 0) startRetryMode();
+    });
+
+    playAgainBtn.addEventListener('click', () => {
+      startNewGame(currentType);
+    });
+
+    backHomeBtn.addEventListener('click', goHome);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!quizScreen.classList.contains('hide') && !submitBtn.disabled) {
+          handleSubmit();
+        } else if (!retryScreen.classList.contains('hide') && !retrySubmitBtn.disabled) {
+          handleRetrySubmit();
+        }
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('answer-input')) {
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+      }
+    });
+
+    // 初始化
+    homeScreen.classList.remove('hide');
+    quizScreen.classList.add('hide');
+    retryScreen.classList.add('hide');
+    resultScreen.classList.add('hide');
+  })();
+</script>
+</body>
+</html>
